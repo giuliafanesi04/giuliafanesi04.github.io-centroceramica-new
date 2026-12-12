@@ -31,6 +31,42 @@ body {
 
 
 /* =================================
+   GLOBAL BUTTON STYLE
+================================= */
+
+.button {
+    display: inline-block;
+    padding: 15px 32px;
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* VISITED LINKS */
+
+a.button:visited {
+    color: #FFFFFF;
+}
+
+/* HOVER EFFECT */
+
+.button:hover {
+    background-color: var(--color-dark);
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+
+/* =================================
    3. HEADER AND NAVIGATION
 ================================= */
 
@@ -321,12 +357,13 @@ body {
 
 .section-heading h2 {
     font-size: clamp(32px, 4vw, 48px);
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
 .section-heading > p:last-child {
     font-size: 16px;
     line-height: 1.6;
+    margin-top: 30px;
 }
 
 /* COLLECTION CARDS */
@@ -447,10 +484,12 @@ body {
     overflow: hidden;
 }
 
-.location-map iframe {
+.location-map img {
     display: block;
     width: 100%;
-    min-height: 450px;
+    height: 450px;
+    object-fit: cover;
+    object-position: center;
 }
 
 /* LOCATION MOBILE */
@@ -462,9 +501,56 @@ body {
         padding: 70px 6%;
     }
 
-    .location-map iframe {
-        min-height: 350px;
+    .location-map img {
+        height: 350px;
     }
+}
+
+
+/* =================================
+   OPENING HOURS
+================================= */
+
+.opening-hours {
+    margin-top: 30px;
+    margin-bottom: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(49, 53, 47, 0.25);
+}
+
+.opening-hours h3 {
+    color: var(--color-dark);
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.opening-hours-item {
+    margin-bottom: 15px;
+}
+
+.opening-hours-item strong {
+    display: block;
+    color: var(--color-dark);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.opening-hours-item p {
+    color: var(--color-dark);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .opening-hours {
+        margin-top: 25px;
+    }
+
 }
 
 
@@ -867,25 +953,6 @@ body {
     color: var(--color-accent);
 }
 
-/* SUBMIT BUTTON */
-
-.contact-form .button {
-    display: inline-block;
-    padding: 15px 32px;
-    background-color: var(--color-accent);
-    color: white;
-    border: none;
-    border-radius: 2px;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.contact-form .button:hover {
-    background-color: var(--color-dark);
-}
 
 /* APPOINTMENT NOTE */
 
@@ -927,6 +994,288 @@ body {
 
     .contact-info h2 {
         font-size: 32px;
+    }
+
+}
+
+
+
+
+/* =================================
+   FLOOR & WALL TILES CAROUSEL
+================================= */
+
+.tiles-carousel-section {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* IMAGES AND VIDEOS */
+
+.tiles-carousel-section .carousel-item img,
+.tiles-carousel-section .carousel-item video {
+    display: block;
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+}
+
+/* CAROUSEL ARROWS */
+
+.tiles-carousel-section .carousel-control-prev,
+.tiles-carousel-section .carousel-control-next {
+    width: 8%;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .tiles-carousel-section .carousel-item img,
+    .tiles-carousel-section .carousel-item video {
+        height: 350px;
+    }
+
+}
+
+
+
+/* =================================
+   COLLECTION DESCRIPTION SECTION
+================================= */
+
+.collection-description-section {
+    background-color: var(--color-light);
+    padding: 100px 8%;
+}
+
+.collection-description-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* SECTION HEADING */
+
+.collection-description-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.collection-description-heading h2 {
+    color: var(--color-dark);
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.description-line {
+    display: block;
+    width: 70px;
+    height: 3px;
+    background-color: var(--color-accent);
+    margin: 0 auto 25px;
+}
+
+.description-intro {
+    color: var(--color-dark);
+    font-size: 19px;
+    font-weight: 400;
+}
+
+/* DESCRIPTION TEXT */
+
+.collection-description-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 55px;
+    row-gap: 25px;
+}
+
+.collection-description-text p {
+    color: var(--color-dark);
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.collection-description-text strong {
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .collection-description-section {
+        padding: 70px 7%;
+    }
+
+    .collection-description-heading {
+        margin-bottom: 40px;
+    }
+
+    .collection-description-text {
+        grid-template-columns: 1fr;
+        row-gap: 22px;
+    }
+
+    .description-intro {
+        font-size: 17px;
+    }
+
+    .collection-description-text p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =================================
+   COLLECTION TITLE
+================================= */
+
+.collection-title {
+    background-color: var(--color-light);
+    padding: 55px 8% 45px;
+    text-align: center;
+}
+
+.collection-title h1 {
+    color: var(--color-dark);
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 600;
+    margin: 0;
+}
+
+.collection-title-line {
+    display: block;
+    width: 95px;
+    height: 3px;
+    background-color: var(--color-accent);
+    margin: 8px auto 0;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .collection-title {
+        padding: 40px 7% 35px;
+    }
+
+    .collection-title h1 {
+        font-size: 36px;
+    }
+
+}
+
+
+
+/* =================================
+   OUR BRANDS CAROUSEL
+================================= */
+
+.brands-section {
+    background-color: var(--color-light);
+    padding: 85px 8%;
+}
+
+.brands-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* SECTION HEADING */
+
+.brands-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.brands-heading h2 {
+    color: var(--color-dark);
+    font-size: 32px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.brands-line {
+    display: block;
+    width: 70px;
+    height: 3px;
+    background-color: var(--color-accent);
+    margin: 18px auto 0;
+}
+
+/* BRANDS GRID */
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 0 45px;
+}
+
+.brand-card {
+    height: 230px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.brand-card img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* CAROUSEL ARROWS */
+
+.brands-section .carousel-control-prev {
+    left: -35px;
+    width: 45px;
+}
+
+.brands-section .carousel-control-next {
+    right: -35px;
+    width: 45px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .brands-section {
+        padding: 65px 5%;
+    }
+
+    .brands-heading h2 {
+        font-size: 26px;
+    }
+
+    .brands-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 35px;
+    }
+
+    .brand-card {
+        height: 180px;
+    }
+
+    .brands-section .carousel-control-prev {
+        left: -5px;
+    }
+
+    .brands-section .carousel-control-next {
+        right: -5px;
     }
 
 }
